@@ -1,0 +1,21 @@
+.btn-light,
+.btn-dark {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: ease-in-out 200ms;
+}
+
+.btn-light {
+  background: var(--color-beige);
+  color: var(--color-oscuro);
+  border: 2px solid var(--color-oscuro);
+}
+
+.btn-dark {
+  background: var(--color-oscuro);
+  color: var(--color-beige);
+  border: 2px solid var(--color-beige);
+}

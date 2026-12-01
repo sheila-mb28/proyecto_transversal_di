@@ -1,0 +1,43 @@
+.comestibles-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--color-beige);
+  border: 2px solid var(--color-oscuro);
+  border-left-width: 7px;
+  border-radius: 0.5rem;
+}
+
+.comestibles-card.comestible {
+  border-color: var(--color-resuelta);
+}
+
+.comestibles-card.no-comestible {
+  border-color: var(--color-pendiente);
+}
+
+.comestibles-imagen {
+  width: 100%;
+  height: 8rem;
+  background: var(--color-blanco);
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.comestibles-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.comestibles-card p {
+  margin: 0;
+}
+
+.comestibles-estado {
+  font-weight: 700;
+}
+
+.comestibles-cientifico {
+  font-style: italic;
+}

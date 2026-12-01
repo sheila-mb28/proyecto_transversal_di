@@ -24,6 +24,12 @@
   font-weight: 700;
 }
 
+.header-derecha {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .header-hora {
   font-variant-numeric: tabular-nums;
 }

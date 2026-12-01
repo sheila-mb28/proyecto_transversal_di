@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
+  background: var(--color-verde);
+  color: var(--color-oscuro);
 }
 
 .main-area {
@@ -15,3 +17,29 @@
   padding: 1.25rem;
   overflow-y: auto;
 }
+
+.tema-dark {
+  --color-superior: #2E3B30;
+  --color-claro: #3A413A;
+  --color-medio: #232B24;
+  --color-verde: #181D19;
+  --color-oscuro: #b8a58c;
+  --color-beige: #2B312B;
+  --color-blanco: #bebebe;
+}
+
+.tema-dark .header {
+  color: var(--color-oscuro);
+}
+
+/*
+Antes el fondo verde lo ponía body, que está fuera de nuestra caja. 
+Como las variables nuevas solo valen dentro de .tema-dark, el fondo tiene que 
+pintarlo la caja misma. Si no, el fondo se quedaría verde claro con el tema oscuro.
+
+.tema-dark { --color-...: ... }
+
+Aquí se redefinen las variables, pero solo para lo que hay dentro de esa caja. Al ser 
+una clase más específica que :root, gana cuando está puesta. Cuando se quita, vuelven 
+los valores de index.css.
+*/

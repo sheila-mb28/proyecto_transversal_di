@@ -1,14 +1,20 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import '../styles/Header.css';
 import logo from '../assets/logo.png';
+import TemaBtn from './TemaBtn.tsx';
 
 function Header(){
 
   const [hora, setHora] = useState(() => new Date().toLocaleTimeString());
 
-  setInterval(() => {
-    setHora(new Date().toLocaleTimeString());
-  }, 1000);
+  useEffect(() => {
+      const intervalo = setInterval(() => {
+      setHora(new Date().toLocaleTimeString());
+    }, 1000);
+
+    // Limpieza al desmontar el componente (obligatorio con intervalos)
+    return () => clearInterval(intervalo);
+  }, []);
 
   return(
     <div className="header">
@@ -17,7 +23,10 @@ function Header(){
         <span className="header-nombre">Floratopía</span>
       </div>
 
-      <div className="header-hora">{hora}</div>
+      <div className="header-derecha">
+        <div className="header-hora">{hora}</div>
+        <TemaBtn />
+      </div>
     </div>
   );
 }
