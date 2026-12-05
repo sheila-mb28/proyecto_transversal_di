@@ -48,3 +48,16 @@
 .buscador-pais-error {
   margin: 0;
 }
+
+.buscador-pais-inicio {
+  min-height: 60vh;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.buscador-pais-titulo {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+}

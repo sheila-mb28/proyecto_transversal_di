@@ -44,7 +44,7 @@ function Cocina() {
           .map((plato: any) => ({
             id: plato.idMeal,
             nombre: plato.strMeal,
-            imagen: plato.strMealThumb + '/medium',   // Es un truco de la pagina, es para que nos la de en tamaño pequeño
+            imagen: plato.strMealThumb + '/medium',   // Truco de la página, es para que nos la dé en tamaño mediano
           }));
 
         setPlatos(lista);
@@ -60,7 +60,7 @@ function Cocina() {
   }, [pais]);
 
   if (pais === null) {
-    return <p>Elige un país para empezar</p>;
+    return null;
   }
 
   return (

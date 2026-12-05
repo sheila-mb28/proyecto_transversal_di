@@ -75,11 +75,11 @@ function Lugares() {
             id: fila.item.value,
             nombre: fila.itemLabel.value,
             imagen: fila.foto                     
-              ? fila.foto.value.replace('http://', 'https://') + '?width=400'   // Le decimos que cambie el tamaño y lo de http es algo de cifrado
+              ? fila.foto.value.replace('http://', 'https://') + '?width=400'   // El width cambia el tamaño y https es la versión segura de http
               : null,
           }))
-          .filter((lugar: Lugar) => !/^Q\d+$/.test(lugar.nombre));   // Miramos si el nombre tiene el patron que ponemos delante que es que empiece con Q y le sigan uno o mas numeros
-                                                                     // Es un filter asi que decimos que nos quedamos con los que no empiecen con eso. Test pregunta si lo de dentro sigue el patron de fuera
+          .filter((lugar: Lugar) => !/^Q\d+$/.test(lugar.nombre));   // Quita los nombres que son solo una Q y números (lo que Wikidata pone si no hay nombre)
+                                                                     // Test pregunta si el nombre sigue ese patrón
 
         setLugares(lista);
         cacheLugares[pais.codigo] = lista;
@@ -99,7 +99,7 @@ function Lugares() {
 
 
   if (pais === null) {
-    return <p>Elige un país para empezar</p>;
+    return null;
   }
 
   return (

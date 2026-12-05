@@ -56,7 +56,7 @@ function Fiestas() {
 
         const proximas = lista.filter((fiesta) => !fiesta.pasada);
         const pasadas = lista.filter((fiesta) => fiesta.pasada);
-        setFiestas([...proximas, ...pasadas]);                                        // Uno las dos fechas, poniendo primero las nuevas
+        setFiestas([...proximas, ...pasadas]);                                        // Uno las dos listas, con las próximas primero
       } catch (e) {
         console.log(`Error en el fetch: ${e}`);
         setError(true);
@@ -68,8 +68,8 @@ function Fiestas() {
     cargarFiestas();
   }, [pais]);
 
-  if (pais === null) {
-    return <p>Elige un país para empezar</p>;
+  if (pais === null) {    // Si no hay país no pintamos nada, solo se ve el buscador
+    return null;
   }
 
   return (
