@@ -1,4 +1,4 @@
-.arboles-card {
+.lugares-card {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -8,7 +8,7 @@
   border-radius: 0.5rem;
 }
 
-.arboles-imagen {
+.lugares-imagen {
   width: 100%;
   height: 10rem;
   background: var(--color-blanco);
@@ -16,25 +16,12 @@
   object-fit: cover;
 }
 
-.arboles-cientifico {
-  font-style: italic;
-}
-
-.arboles-card h3 {
+.lugares-card h3 {
   margin: 0;
   font-size: 1rem;
 }
 
-.arboles-card p {
+.lugares-card p {
   margin: 0;
 }
 
-.etiqueta-alto-valor {
-  display: inline-block;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--color-blanco);
-  background: var(--color-alto-valor);
-  border-radius: 0.5rem;
-}

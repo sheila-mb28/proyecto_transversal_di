@@ -9,9 +9,9 @@ interface Props {
 function Sidebar({cambiarSeccion, seccionActual}: Props) {
   return(
     <div className="sidebar">
-      <AppBtn title="Flores" activo={seccionActual === 'Flores'} alPulsar={() => cambiarSeccion('Flores')}/>
-      <AppBtn title="Árboles" activo={seccionActual === 'Árboles'} alPulsar={() => cambiarSeccion('Árboles')}/>
-      <AppBtn title="Comestibles" activo={seccionActual === 'Comestibles'} alPulsar={() => cambiarSeccion('Comestibles')}/>
+      <AppBtn title="Lugares" activo={seccionActual === 'Lugares'} alPulsar={() => cambiarSeccion('Lugares')}/>
+      <AppBtn title="Cocina" activo={seccionActual === 'Cocina'} alPulsar={() => cambiarSeccion('Cocina')}/>
+      <AppBtn title="Fiestas" activo={seccionActual === 'Fiestas'} alPulsar={() => cambiarSeccion('Fiestas')}/>
     </div>
   );
 }

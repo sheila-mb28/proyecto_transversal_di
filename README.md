@@ -1,4 +1,4 @@
-# Floratopía
+# Gastroruta
 
 Dashboard corporativo hecho con Electron y React para el proyecto transversal de Desarrollo de interfaces (2º DAM). Esta es la parte 1 del proyecto.
 

@@ -19,13 +19,16 @@
 }
 
 .tema-dark {
-  --color-superior: #2E3B30;
-  --color-claro: #3A413A;
-  --color-medio: #232B24;
-  --color-verde: #181D19;
-  --color-oscuro: #b8a58c;
-  --color-beige: #2B312B;
-  --color-blanco: #bebebe;
+  --color-superior: #0F3A4D;
+  --color-claro: #24414F;
+  --color-medio: #14303D;
+  --color-verde: #0C1F29;
+  --color-oscuro: #CFE3EA;
+  --color-beige: #1A3544;
+  --color-blanco: #D9E2E6;
+  --color-resuelta: #4FB3D9;
+  --color-pendiente: #5E6E76;
+  --color-destacado: #1F5A73;
 }
 
 .tema-dark .header {

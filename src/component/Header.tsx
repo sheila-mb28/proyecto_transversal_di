@@ -19,8 +19,8 @@ function Header(){
   return(
     <div className="header">
       <div className="header-empresa">
-        <img className="header-logo" src={logo} alt="Logo de la empresa" />
-        <span className="header-nombre">Floratopía</span>
+        <img className="header-logo" src={logo} alt="Logo de Gastroruta" />
+        <span className="header-nombre">Gastroruta</span>
       </div>
 
       <div className="header-derecha">

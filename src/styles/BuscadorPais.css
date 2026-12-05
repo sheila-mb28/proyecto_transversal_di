@@ -1,0 +1,50 @@
+.buscador-pais {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.buscador-pais-fila {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 40rem;
+}
+
+.buscador-pais .buscador {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+}
+
+.buscador:focus {
+  outline: 2px solid var(--color-resuelta);
+  outline-offset: 2px;
+  border-color: var(--color-resuelta);
+}
+
+.buscador-pais-btn {
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-beige);
+  background: var(--color-oscuro);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: ease-in-out 200ms;
+}
+
+.buscador-pais-btn:hover {
+  transform: scale(1.02);
+}
+
+.buscador-pais-btn:active {
+  transform: scale(0.97);
+}
+
+.buscador-pais-error {
+  margin: 0;
+}

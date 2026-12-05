@@ -1,4 +1,4 @@
-.comestibles-card {
+.fiestas-card {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -9,35 +9,29 @@
   border-radius: 0.5rem;
 }
 
-.comestibles-card.comestible {
+.fiestas-card.proxima {
   border-color: var(--color-resuelta);
+  background: var(--color-destacado);
 }
 
-.comestibles-card.no-comestible {
+.fiestas-card.pasada {
   border-color: var(--color-pendiente);
+  opacity: 0.75;
 }
 
-.comestibles-imagen {
-  width: 100%;
-  height: 8rem;
-  background: var(--color-blanco);
-  border-radius: 0.5rem;
-  object-fit: cover;
-}
-
-.comestibles-card h3 {
+.fiestas-card h3 {
   margin: 0;
   font-size: 1rem;
 }
 
-.comestibles-card p {
+.fiestas-card p {
   margin: 0;
 }
 
-.comestibles-estado {
+.fiestas-fecha {
   font-weight: 700;
 }
 
-.comestibles-cientifico {
+.fiestas-estado {
   font-style: italic;
 }

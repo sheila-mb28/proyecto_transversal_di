@@ -2,14 +2,15 @@ import { useState } from 'react';
 import './styles/App.css';
 import Header from './component/Header.tsx';
 import Sidebar from './component/Sidebar.tsx';
-import Flores from './views/Flores.tsx';
-import Arboles from './views/Arboles.tsx';
-import Comestibles from './views/Comestibles.tsx';
+import Lugares from './views/Lugares.tsx';
+import Cocina from './views/Cocina.tsx';
+import Fiestas from './views/Fiestas.tsx';
 import { useTemaStore } from './store/useTemaStore';
+import BuscadorPais from './component/BuscadorPais';
 
 function App() {
   
-  const [seccion, setSeccion] = useState('Flores');
+  const [seccion, setSeccion] = useState('Lugares');
   const tema = useTemaStore((s) => s.tema);
 
   /*
@@ -28,12 +29,14 @@ function App() {
   return (
     <div className={tema === "light" ? "pagina-entera" : "pagina-entera tema-dark"}>
       <Header />
+      
       <div className="main-area">
         <Sidebar cambiarSeccion={setSeccion} seccionActual={seccion}/>
         <main id="panel_central">
-          {seccion === 'Flores' && <Flores />}
-          {seccion === 'Árboles' && <Arboles />}
-          {seccion === 'Comestibles' && <Comestibles />}
+          <BuscadorPais />
+          {seccion === 'Lugares' && <Lugares />}
+          {seccion === 'Cocina' && <Cocina />}
+          {seccion === 'Fiestas' && <Fiestas />}
         </main>
       </div>
     </div>

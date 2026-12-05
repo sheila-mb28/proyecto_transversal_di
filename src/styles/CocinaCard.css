@@ -1,4 +1,4 @@
-.flores-card {
+.cocina-card {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -8,7 +8,7 @@
   border-radius: 0.5rem;
 }
 
-.flores-imagen {
+.cocina-imagen {
   width: 100%;
   height: 10rem;
   background: var(--color-blanco);
@@ -16,15 +16,13 @@
   object-fit: cover;
 }
 
-.flores-card h3 {
+
+.cocina-card h3 {
   margin: 0;
   font-size: 1rem;
 }
 
-.flores-card p {
+.cocina-card p {
   margin: 0;
 }
 
-.flores-cientifico {
-  font-style: italic;
-}

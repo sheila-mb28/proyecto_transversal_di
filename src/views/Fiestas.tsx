@@ -1,0 +1,94 @@
+import { useState, useEffect } from 'react';
+import FiestasCard from '../component/FiestasCard.tsx';
+import { usePaisStore } from '../store/usePaisStore';
+import { nombreEs } from '../data/paises';
+import '../styles/Views.css';
+
+interface Fiesta {
+  id: string;
+  nombre: string;
+  fecha: string;
+  pasada: boolean;
+}
+
+function Fiestas() {
+  const pais = usePaisStore((state) => state.pais);
+
+  const [fiestas, setFiestas] = useState<Fiesta[]>([]);
+  const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (pais === null) {
+      return;
+    }
+
+    const cargarFiestas = async () => {
+      setCargando(true);
+      setError(false);
+      setFiestas([]);
+
+      // Date crea la fecha de hoy y el get coge solo el año. Asi siempre pedimos los festivos del año actual
+      const anio = new Date().getFullYear();
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);             // Pongo la hora en media noche
+
+      try {
+        const respuesta = await fetch(
+          `https://nagerholidays.com/api/v4/Holidays/${pais.codigo}/${anio}`
+        );
+
+        if (!respuesta.ok) {
+          throw new Error(`Nager respondió con el código ${respuesta.status}`);
+        }
+
+        const datos = await respuesta.json();
+
+        const lista: Fiesta[] = datos.map((fiesta: any) => ({
+          id: fiesta.date + fiesta.name,
+          nombre: fiesta.name,
+          fecha: new Date(fiesta.date + 'T00:00:00').toLocaleDateString('es-ES', {    // Cambio la fecha a formato español
+            day: 'numeric',
+            month: 'long',
+          }),
+          pasada: new Date(fiesta.date + 'T00:00:00') < hoy,                          // Crea la fecha de la fiesta y la compara con hoy
+        }));
+
+        const proximas = lista.filter((fiesta) => !fiesta.pasada);
+        const pasadas = lista.filter((fiesta) => fiesta.pasada);
+        setFiestas([...proximas, ...pasadas]);                                        // Uno las dos fechas, poniendo primero las nuevas
+      } catch (e) {
+        console.log(`Error en el fetch: ${e}`);
+        setError(true);
+      }
+
+      setCargando(false);
+    };
+
+    cargarFiestas();
+  }, [pais]);
+
+  if (pais === null) {
+    return <p>Elige un país para empezar</p>;
+  }
+
+  return (
+    <div>
+      <h1 className="titulo-vista">Fiestas de {nombreEs(pais.codigo)}</h1>
+
+      {cargando && <p>Cargando fiestas…</p>}
+      {error && <p>Estamos teniendo problemas técnicos. Inténtalo de nuevo en unos minutos.</p>}
+      {!cargando && !error && fiestas.length === 0 && (
+        <p>No tenemos fiestas registradas para este país</p>
+      )}
+
+      <div className="lista-tarjetas">
+        {fiestas.map((fiesta) => (
+          <FiestasCard key={fiesta.id} nombre={fiesta.nombre} fecha={fiesta.fecha} pasada={fiesta.pasada} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default Fiestas;
