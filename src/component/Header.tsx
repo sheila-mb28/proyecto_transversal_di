@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import '../styles/Header.css';
 import logo from '../assets/logo.png';
 import TemaBtn from './TemaBtn.tsx';
+import { usePaisStore } from '../store/usePaisStore';
 
 function Header(){
 
   const [hora, setHora] = useState(() => new Date().toLocaleTimeString());
+    const elegirPais = usePaisStore((state) => state.elegirPais);
 
   useEffect(() => {
       const intervalo = setInterval(() => {
@@ -18,7 +20,7 @@ function Header(){
 
   return(
     <div className="header">
-      <div className="header-empresa">
+      <div className="header-empresa" onClick={() => elegirPais(null)}>
         <img className="header-logo" src={logo} alt="Logo de Gastroruta" />
         <span className="header-nombre">Gastroruta</span>
       </div>

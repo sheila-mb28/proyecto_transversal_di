@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import CocinaCard from '../component/CocinaCard.tsx';
 import { usePaisStore } from '../store/usePaisStore';
 import { nombreEs } from '../data/paises';
+import Cargando from '../component/Cargando.tsx';
+import Aviso from '../component/Aviso.tsx';
 import '../styles/Views.css';
 
 interface Plato {
@@ -67,10 +69,11 @@ function Cocina() {
     <div>
       <h1 className="titulo-vista">Cocina de {nombreEs(pais.codigo)}</h1>
 
-      {cargando && <p>Cargando platos… Esto puede tardar unos segundos</p>}
-      {error && <p>Estamos teniendo problemas técnicos. Inténtalo de nuevo en unos minutos.</p>}
+      {cargando && <Cargando texto="Cargando platos… Esto puede tardar unos segundos" />}
+
+      {error && <Aviso tipo="error" texto="Estamos teniendo problemas técnicos. Inténtalo de nuevo en unos minutos." />}
       {!cargando && !error && platos.length === 0 && (
-        <p>No tenemos platos registrados para este país</p>
+        <Aviso tipo="vacio" texto="No tenemos platos registrados para este país" />
       )}
 
       <div className="lista-tarjetas">

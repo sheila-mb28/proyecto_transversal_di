@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PAISES, nombreEs, limpiar } from '../data/paises';
 import { usePaisStore } from '../store/usePaisStore';
+import { Search } from 'lucide-react';
 import '../styles/Views.css';
 import '../styles/BuscadorPais.css';
 
@@ -11,6 +12,9 @@ function BuscadorPais() {
   const elegirPais = usePaisStore((state) => state.elegirPais);
 
   const buscar = () => {
+
+    if (texto.trim() === '') return;
+
     const encontrado = PAISES.find(
       (p) => limpiar(nombreEs(p.codigo)) === limpiar(texto.trim())
     );
@@ -46,7 +50,13 @@ function BuscadorPais() {
             <option key={p.codigo} value={nombreEs(p.codigo)} />
           ))}
       </datalist>
-      <button className="buscador-pais-btn" onClick={buscar}>Buscar</button>
+      <button 
+        className="buscador-pais-btn" 
+        onClick={buscar} 
+        disabled={texto.trim() === ''}><Search size={18} aria-hidden="true" 
+        />
+        Buscar
+        </button>    
     </div>
     {noEncontrado && <p className="buscador-pais-error">Ese país no está en nuestra lista. Prueba con otro.</p>}
   </div>

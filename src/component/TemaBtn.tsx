@@ -1,4 +1,5 @@
 import { useTemaStore } from "../store/useTemaStore";
+import { Moon, Sun } from 'lucide-react';
 import "../styles/TemaBtn.css"
 
 function TemaBtn() {
@@ -11,6 +12,7 @@ function TemaBtn() {
             className={tema === "light" ? "btn-light" : "btn-dark"}
             onClick={() => cambiarTema()}
         >
+            {tema === "light" ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
             {tema === "light" ? "Modo oscuro" : "Modo claro"}
         </button>
     );

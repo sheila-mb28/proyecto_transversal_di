@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import LugaresCard from '../component/LugaresCard.tsx';
 import { usePaisStore } from '../store/usePaisStore';
 import { nombreEs } from '../data/paises';
+import Cargando from '../component/Cargando.tsx';
+import Aviso from '../component/Aviso.tsx';
 import '../styles/Views.css';
 
 interface Lugar {
@@ -103,13 +105,15 @@ function Lugares() {
   }
 
   return (
+    
     <div>
       <h1 className="titulo-vista">Lugares de {nombreEs(pais.codigo)}</h1>
 
-      {cargando && <p>Cargando lugares… Esto puede tardar varios segundos</p>}
-      {error && <p>Estamos teniendo problemas técnicos. Inténtalo de nuevo en unos minutos.</p>}
+      {cargando && <Cargando texto="Cargando lugares… Esto puede tardar varios segundos" />}
+
+      {error && <Aviso tipo="error" texto="Estamos teniendo problemas técnicos. Inténtalo de nuevo en unos minutos." />}
       {!cargando && !error && lugares.length === 0 && (
-        <p>No tenemos lugares registrados para este país</p>
+        <Aviso tipo="vacio" texto="No tenemos lugares registrados para este país" />
       )}
 
       <div className="lista-tarjetas">

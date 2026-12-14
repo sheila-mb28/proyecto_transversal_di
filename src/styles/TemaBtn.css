@@ -5,6 +5,11 @@
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   cursor: pointer;
   transition: ease-in-out 200ms;
 }
@@ -19,4 +24,16 @@
   background: var(--color-oscuro);
   color: var(--color-beige);
   border: 2px solid var(--color-beige);
+}
+
+.btn-light:hover,
+.btn-dark:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-light:active,
+.btn-dark:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
