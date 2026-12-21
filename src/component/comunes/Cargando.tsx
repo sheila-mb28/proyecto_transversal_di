@@ -1,6 +1,6 @@
 import { LoaderCircle } from 'lucide-react';
 import { useEffect, useState } from 'react'
-import '../styles/Cargando.css';
+import '../../styles/comunes/Cargando.css';
 
 interface Props {
   texto: string;

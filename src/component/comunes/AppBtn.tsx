@@ -1,4 +1,4 @@
-import '../styles/AppBtn.css';
+import '../../styles/comunes/AppBtn.css';
 import type { ReactNode } from 'react';
 
 interface Props {

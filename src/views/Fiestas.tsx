@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import FiestasCard from '../component/FiestasCard.tsx';
+import FiestasCard from '../component/fiestas/FiestasCard.tsx';
 import { usePaisStore } from '../store/usePaisStore';
 import { nombreEs } from '../data/paises';
-import Cargando from '../component/Cargando.tsx';
-import Aviso from '../component/Aviso.tsx';
+import Cargando from '../component/comunes/Cargando.tsx';
+import Aviso from '../component/comunes/Aviso.tsx';
 import '../styles/Views.css';
 
 interface Fiesta {
@@ -17,7 +17,7 @@ function Fiestas() {
   const pais = usePaisStore((state) => state.pais);
 
   const [fiestas, setFiestas] = useState<Fiesta[]>([]);
-  const [cargando, setCargando] = useState(false);
+  const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {

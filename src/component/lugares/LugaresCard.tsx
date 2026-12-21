@@ -1,4 +1,4 @@
-import '../styles/LugaresCard.css';
+import '../../styles/lugares/LugaresCard.css';
 
 interface Props {
   nombre: string;

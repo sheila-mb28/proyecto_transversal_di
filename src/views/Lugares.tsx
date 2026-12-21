@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import LugaresCard from '../component/LugaresCard.tsx';
+import LugaresCard from '../component/lugares/LugaresCard.tsx';
 import { usePaisStore } from '../store/usePaisStore';
 import { nombreEs } from '../data/paises';
-import Cargando from '../component/Cargando.tsx';
-import Aviso from '../component/Aviso.tsx';
+import Cargando from '../component/comunes/Cargando.tsx';
+import Aviso from '../component/comunes/Aviso.tsx';
 import '../styles/Views.css';
 
 interface Lugar {
@@ -21,7 +21,7 @@ function Lugares() {
 
   // Lista de sitios
   const [lugares, setLugares] = useState<Lugar[]>([]);
-  const [cargando, setCargando] = useState(false);
+  const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(false);
 
   

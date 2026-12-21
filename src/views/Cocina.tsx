@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import CocinaCard from '../component/CocinaCard.tsx';
+import CocinaCard from '../component/cocina/CocinaCard.tsx';
 import { usePaisStore } from '../store/usePaisStore';
 import { nombreEs } from '../data/paises';
-import Cargando from '../component/Cargando.tsx';
-import Aviso from '../component/Aviso.tsx';
+import Cargando from '../component/comunes/Cargando.tsx';
+import Aviso from '../component/comunes/Aviso.tsx';
 import '../styles/Views.css';
 
 interface Plato {
@@ -17,7 +17,7 @@ function Cocina() {
   const pais = usePaisStore((state) => state.pais);
 
   const [platos, setPlatos] = useState<Plato[]>([]);
-  const [cargando, setCargando] = useState(false);
+  const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {

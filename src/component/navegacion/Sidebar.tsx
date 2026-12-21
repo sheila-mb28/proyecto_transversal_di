@@ -1,5 +1,5 @@
-import '../styles/Sidebar.css';
-import AppBtn from './AppBtn.tsx';
+import '../../styles/navegacion/Sidebar.css';
+import AppBtn from '../comunes/AppBtn.tsx';
 import { MapPin, UtensilsCrossed, CalendarDays } from 'lucide-react';
 
 interface Props {

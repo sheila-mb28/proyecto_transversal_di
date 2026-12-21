@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import '../styles/Header.css';
-import logo from '../assets/logo.png';
-import TemaBtn from './TemaBtn.tsx';
-import { usePaisStore } from '../store/usePaisStore';
+import '../../styles/navegacion/Header.css';
+import logo from '../../assets/logo.png';
+import TemaBtn from '../comunes/TemaBtn.tsx';
+import { usePaisStore } from '../../store/usePaisStore';
 
 function Header(){
 

@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { PAISES, nombreEs, limpiar } from '../data/paises';
-import { usePaisStore } from '../store/usePaisStore';
+import { PAISES, nombreEs, limpiar } from '../../data/paises';
+import { usePaisStore } from '../../store/usePaisStore';
 import { Search } from 'lucide-react';
-import '../styles/Views.css';
-import '../styles/BuscadorPais.css';
+import '../../styles/Views.css';
+import '../../styles/navegacion/BuscadorPais.css';
 
 function BuscadorPais() {
   const [texto, setTexto] = useState('');

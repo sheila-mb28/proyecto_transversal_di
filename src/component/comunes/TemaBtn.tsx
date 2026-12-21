@@ -1,6 +1,6 @@
-import { useTemaStore } from "../store/useTemaStore";
+import { useTemaStore } from "../../store/useTemaStore";
 import { Moon, Sun } from 'lucide-react';
-import "../styles/TemaBtn.css"
+import "../../styles/comunes/TemaBtn.css"
 
 function TemaBtn() {
 

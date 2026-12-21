@@ -1,5 +1,5 @@
 import { TriangleAlert, Info } from 'lucide-react';
-import '../styles/Aviso.css';
+import '../../styles/comunes/Aviso.css';
 
 interface Props {
   tipo: 'error' | 'vacio';
