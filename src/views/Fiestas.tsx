@@ -4,6 +4,7 @@ import { usePaisStore } from '../store/usePaisStore';
 import { nombreEs } from '../data/paises';
 import Cargando from '../component/comunes/Cargando.tsx';
 import Aviso from '../component/comunes/Aviso.tsx';
+import FiltroBotones from '../component/comunes/FiltroBotones.tsx';
 import '../styles/Views.css';
 
 interface Fiesta {
@@ -13,14 +14,18 @@ interface Fiesta {
   pasada: boolean;
 }
 
+type FiltroFiesta = 'todas' | 'proximas' | 'pasadas';
+
 function Fiestas() {
   const pais = usePaisStore((state) => state.pais);
 
   const [fiestas, setFiestas] = useState<Fiesta[]>([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(false);
+  const [filtro, setFiltro] = useState<FiltroFiesta>('todas');
 
   useEffect(() => {
+
     if (pais === null) {
       return;
     }
@@ -70,6 +75,18 @@ function Fiestas() {
     cargarFiestas();
   }, [pais]);
 
+  const fiestasVisibles = fiestas.filter((fiesta) => {
+    if (filtro === 'proximas') return !fiesta.pasada;
+    if (filtro === 'pasadas') return fiesta.pasada;
+    return true;
+  });
+
+  const filtroSinResultados = !cargando && !error && fiestas.length > 0 && fiestasVisibles.length === 0;
+
+  const textoFiltroVacio = filtro === 'proximas'
+    ? 'No quedan fiestas próximas este año'
+    : 'Todavía no ha pasado ninguna fiesta este año';
+
   if (pais === null) {    // Si no hay país no pintamos nada, solo se ve el buscador
     return null;
   }
@@ -78,15 +95,36 @@ function Fiestas() {
     <div>
       <h1 className="titulo-vista">Fiestas de {nombreEs(pais.codigo)}</h1>
 
+      <FiltroBotones
+        etiqueta="Filtrar fiestas"
+        opciones={[
+          { valor: 'todas', texto: 'Todas' },
+          { valor: 'proximas', texto: 'Próximas' },
+          { valor: 'pasadas', texto: 'Pasadas' },
+        ]}
+        seleccionado={filtro}
+        alCambiar={(valor) => setFiltro(valor as FiltroFiesta)}
+      />
+
       {cargando && <Cargando texto="Cargando fiestas…" />}
 
       {error && <Aviso tipo="error" texto="Estamos teniendo problemas técnicos. Inténtalo de nuevo en unos minutos." />}
+      
       {!cargando && !error && fiestas.length === 0 && (
         <Aviso tipo="vacio" texto="No tenemos fiestas registradas para este país" />
       )}
 
+      {filtroSinResultados && (
+        <div>
+          <Aviso tipo="vacio" texto={textoFiltroVacio} />
+          <button className="filtro-btn" onClick={() => setFiltro('todas')}>
+            Ver todas las fiestas
+          </button>
+        </div>
+      )}
+
       <div className="lista-tarjetas">
-        {fiestas.map((fiesta) => (
+        {fiestasVisibles.map((fiesta) => (
           <FiestasCard key={fiesta.id} nombre={fiesta.nombre} fecha={fiesta.fecha} pasada={fiesta.pasada} />
         ))}
       </div>

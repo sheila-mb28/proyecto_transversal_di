@@ -1,0 +1,32 @@
+.filtro-botones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-oscuro);
+  background: var(--color-blanco);
+  border: 1px solid var(--color-oscuro);
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: background 200ms ease-in-out;
+}
+
+.filtro-btn:hover {
+  background: var(--color-claro);
+}
+
+.filtro-btn:active {
+  background: var(--color-oscuro);
+  color: var(--color-beige);
+}
+
+.filtro-btn.activo {
+  background: var(--color-oscuro);
+  color: var(--color-beige);
+}
