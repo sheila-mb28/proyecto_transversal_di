@@ -34,3 +34,24 @@
 .header-hora {
   font-variant-numeric: tabular-nums;
 }
+
+.header > .buscador-pais {
+  flex: 1;
+  max-width: 36rem;
+  margin: 0 1.5rem;
+}
+
+.header .buscador:focus {
+  outline-color: var(--color-blanco);
+  border-color: var(--color-blanco);
+}
+
+.header .buscador-pais-btn {
+  background: var(--color-beige);
+  color: var(--color-oscuro);
+}
+
+.tema-dark .header .buscador-pais-btn {
+  background: var(--color-oscuro);
+  color: var(--color-beige);
+}

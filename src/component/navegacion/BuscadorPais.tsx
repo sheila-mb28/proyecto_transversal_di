@@ -7,7 +7,8 @@ import '../../styles/navegacion/BuscadorPais.css';
 
 function BuscadorPais() {
   const [texto, setTexto] = useState('');
-  const [noEncontrado, setNoEncontrado] = useState(false);
+  const noEncontrado = usePaisStore((state) => state.noEncontrado);
+  const marcarNoEncontrado = usePaisStore((state) => state.marcarNoEncontrado);
   const pais = usePaisStore((state) => state.pais);
   const elegirPais = usePaisStore((state) => state.elegirPais);
 
@@ -21,11 +22,11 @@ function BuscadorPais() {
 
     if (encontrado) {
       elegirPais({ ...encontrado });       // Crea una copia del pais, aunque tenga los mismos datos es un objeto nuevo y react lo detecta como cambio y repite la operacion
-      setNoEncontrado(false);              // Quita el aviso de error
+      marcarNoEncontrado(false);              // Quita el aviso de error
       setTexto('');                        // Solo lo vacía si lo ha puesto bien, asi ve el error
     } else {
       elegirPais(null);                   // Con esto consigo que se quiten los datos del pais anterior y que se centre el buscador
-      setNoEncontrado(true);
+      marcarNoEncontrado(true);
     }
     
   };
